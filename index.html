@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethan Amo-Mensah | GIS &amp; Spatial Analysis Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
+    header p { color: var(--text-muted); max-width: 680px; margin: 0 auto 1.25rem; }
+    .links a {
+      display: inline-block;
+      margin: 0.25rem 0.4rem;
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+    .links a:hover { background: var(--accent-hover); }
+    main { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .tier-title {
+      font-size: 1.4rem;
+      margin: 2.5rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-main);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card img, .card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-body h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .tags { margin-bottom: 1rem; }
+    .tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin: 0 0.4rem 0.4rem 0;
+    }
+    .card-body ul { padding-left: 1.25rem; color: var(--text-muted); font-size: 0.95rem; }
+    .card-body li { margin-bottom: 0.45rem; }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ethan Amo-Mensah</h1>
+  <p>GIS Analyst &amp; Spatial Data Visualization Portfolio. Showcasing spatial regression, network analysis, cluster detection, 3D climate modeling, and socioeconomic cartography built in QGIS and ArcGIS Pro.</p>
+  <div class="links">
+    <a href="https://github.com" target="_blank">GitHub Profile</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    <a href="mailto:your.email@example.com">Contact Me</a>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="tier-title">1. Spatial Statistics &amp; Network Modeling</h2>
+  <div class="grid">
+
+    <article class="card">
+      <img src="assets/01-england-flooding-gwr.png" alt="Topography and Historic Flooding in England">
+      <div class="card-body">
+        <h3>Topography &amp; Historic Flooding in England</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">Geographically Weighted Regression (GWR)</span>
+          <span class="tag">Hexbin Aggregation</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Evaluate how strongly elevation influences historic flood extent across varying regions of England.</li>
+          <li><strong>Methodology:</strong> Aggregated OS Terrain 50 elevation and Environment Agency flood polygons into a national hexbin grid, then ran a local GWR model to map Local R² and statistically significant elevation coefficients (p &lt; 0.05).</li>
+          <li><strong>Key Insight:</strong> Elevation acts as a primary driver of flood extent in flat, low-lying basins like the Fens (Local R² &gt; 0.7), whereas other hydrological factors dominate in upland areas.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/02-euros-morans-i.png" alt="Europe Google Search Interest in the 2024 Euros">
+      <div class="card-body">
+        <h3>Europe’s Google Search Interest in the 2024 Euros (LISA Analysis)</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">Local Moran's I (LISA)</span>
+          <span class="tag">Spatial Autocorrelation</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Identify statistically significant regional clusters of public interest during the UEFA Euro 2024 tournament.</li>
+          <li><strong>Methodology:</strong> Combined normalized Google Trends search interest with Local Indicators of Spatial Association (LISA) to classify High-High hotspots and Low-High spatial outliers.</li>
+          <li><strong>Key Insight:</strong> Revealed a statistically significant High-High cluster centered on host nation Germany, neighboring Central European nations, and the UK.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/03-toronto-hospitals-network.jpg" alt="Distribution of Hospitals Within the Greater Toronto Area">
+      <div class="card-body">
+        <h3>Hospital Network Proximity in the Greater Toronto Area (GTA)</h3>
+        <div class="tags">
+          <span class="tag">ArcGIS Pro</span>
+          <span class="tag">Network Analysis</span>
+          <span class="tag">Healthcare Accessibility</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Evaluate healthcare accessibility across the GTA by measuring travel distance to the nearest hospital along the road network.</li>
+          <li><strong>Methodology:</strong> Generated network service-area polygons in ArcGIS Pro using Ontario Ministry of Natural Resources and Forestry road network and hospital point datasets, classified into six distance bands (0–1 km to &gt;20 km).</li>
+          <li><strong>Key Insight:</strong> Reveals dense, overlapping 0–5 km coverage across downtown Toronto and Mississauga, contrasted with &gt;20 km service gaps in northern York and Durham regions.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 class="tier-title">2. Multivariate, Hazard &amp; 3D Visualization</h2>
+  <div class="grid">
+
+    <article class="card">
+      <video autoplay loop muted playsinline>
+        <source src="assets/04-london-rainfall-3d.mp4" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <h3>Greater London: 3D Average Monthly Rainfall (1991–2020)</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">3D Extrusion</span>
+          <span class="tag">Temporal Animation</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Visualize seasonal precipitation shifts across London's boroughs using 30-year Met Office climate normals.</li>
+          <li><strong>Methodology:</strong> Extruded borough polygons dynamically by monthly rainfall volume (mm) and synchronized color ramps across a 12-month animation loop.</li>
+          <li><strong>Key Insight:</strong> Highlights the sharp seasonal transition from drier late-spring/summer months (~40–50 mm) to peak autumn/winter rainfall in October through January (~70+ mm).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/05-katrina-gulf-coast.jpg" alt="Hurricane Katrina Path and Effect on US Gulf Coast">
+      <div class="card-body">
+        <h3>Hurricane Katrina: Hazard Path, Elevation &amp; Gulf Coast Vulnerability</h3>
+        <div class="tags">
+          <span class="tag">ArcGIS Pro</span>
+          <span class="tag">Multi-Panel Layout</span>
+          <span class="tag">Disaster &amp; Risk Assessment</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Assess the intersection of storm intensity, coastal topography, and county-level socioeconomic vulnerability during Hurricane Katrina (August 2005).</li>
+          <li><strong>Methodology:</strong> Compiled a three-panel comparative layout in ArcGIS Pro integrating NOAA storm tracks and precipitation, USGS Digital Elevation Models (DEM), and U.S. Census socioeconomic index scores.</li>
+          <li><strong>Key Insight:</strong> Demonstrates how extreme rainfall (8.7–14.5 inches) and Category 3–5 landfall intersected directly with low-lying coastal zones (&lt;5 m above sea level) and high-vulnerability counties in Louisiana and Mississippi.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/06-south-america-bivariate.png" alt="Life Expectancy and GDP per Capita in South America">
+      <div class="card-body">
+        <h3>Life Expectancy vs. GDP per Capita in South America</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">Bivariate Choropleth</span>
+          <span class="tag">World Bank Data</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Compare economic output against public health longevity across South American nations simultaneously.</li>
+          <li><strong>Methodology:</strong> Constructed a 3×3 bivariate color matrix pairing World Bank GDP per capita (PPP) with life expectancy at birth.</li>
+	  <li><strong>Key Insight:</strong> Demonstrates strong positive alignment in Southern Cone nations (Chile, Uruguay, Argentina), contrasted against lower-scoring central/northern neighbors.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/07-global-work-life.png" alt="Global Work-Life Balance vs Overworked Residents">
+      <div class="card-body">
+        <h3>Global Work-Life Balance Index vs. Overworked Residents</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">Graduated Symbology</span>
+          <span class="tag">Multi-Inset Layout</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Examine the relationship between overall city work-life balance scores and the proportion of overworked residents.</li>
+          <li><strong>Methodology:</strong> Mapped dual variables using symbol size (% overworked) and color hue (index score), incorporating zoomed regional insets for North America and Europe to prevent symbol overlap.</li>
+          <li><strong>Key Insight:</strong> Northern and Western European hubs consistently pair high work-life balance scores (80–100) with low proportions of overworked residents (&lt;10.8%).</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- TIER 3 -->
+  <h2 class="tier-title">3. Socioeconomic &amp; Local Policy Cartography</h2>
+  <div class="grid">
+
+    <article class="card">
+      <img src="assets/08-london-disability.png" alt="Disability Prevalence in Greater London">
+      <div class="card-body">
+        <h3>Disability Prevalence in Greater London</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">ONS Census Data</span>
+          <span class="tag">Choropleth</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Map age-standardized disability rates across London's 33 local authorities under the Equality Act.</li>
+          <li><strong>Methodology:</strong> Styled ONS demographic tables against London Datastore boundaries using custom leader-line callouts for dense inner-London boroughs.</li>
+          <li><strong>Key Insight:</strong> Identifies elevated prevalence (&gt;18%) concentrated in eastern and inner boroughs such as Hackney, Tower Hamlets, and Barking and Dagenham.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/09-manchester-greenspace.png" alt="Pedestrian Green Space Accessibility by Greater Manchester Borough">
+      <div class="card-body">
+        <h3>Pedestrian Green Space Accessibility in Greater Manchester</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">OS MasterMap</span>
+          <span class="tag">Urban Planning</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Assess public pedestrian access points to green spaces across Greater Manchester's 10 boroughs.</li>
+          <li><strong>Methodology:</strong> Joined Ordnance Survey MasterMap Green Space access point counts with ONS local authority boundaries.</li>
+          <li><strong>Key Insight:</strong> Manchester leads with over 1,200 pedestrian access points, while Trafford, Bury, and Tameside fall below 800.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/10-west-midlands-unemployment.png" alt="Unemployment Rate by West Midlands Borough">
+      <div class="card-body">
+        <h3>Unemployment Rate by West Midlands Borough</h3>
+        <div class="tags">
+          <span class="tag">QGIS</span>
+          <span class="tag">Socioeconomic Analysis</span>
+          <span class="tag">Choropleth</span>
+        </div>
+        <ul>
+          <li><strong>Objective:</strong> Visualize claimant count unemployment disparities across the West Midlands metropolitan county.</li>
+          <li><strong>Methodology:</strong> Mapped local council claimant count percentages across ONS metropolitan borough boundaries.</li>
+          <li><strong>Key Insight:</strong> Highlights a sharp urban-suburban contrast, with Birmingham exceeding 12% while neighboring Solihull and Dudley remain under 6%.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Ethan Amo-Mensah • Built with QGIS &amp; ArcGIS Pro • Hosted on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
